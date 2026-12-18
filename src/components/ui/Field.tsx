@@ -24,7 +24,7 @@ interface FieldProps {
 export function Field({ id, label, required, error, hint, children, className }: FieldProps) {
   return (
     <div className={className}>
-      <label htmlFor={id} className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-white/80">
+      <label htmlFor={id} className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-white/80">
         {label}
         {required ? (
           <span className="text-cyan" aria-hidden="true">*</span>

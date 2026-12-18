@@ -64,8 +64,8 @@ export function Navbar() {
       <div
         id="mobile-menu"
         className={cn(
-          'overflow-hidden border-t border-white/10 transition-[max-height,opacity] duration-300 md:hidden',
-          open ? 'max-h-[28rem] opacity-100' : 'pointer-events-none max-h-0 border-transparent opacity-0',
+          'border-t border-white/10 transition-[opacity,transform] duration-200 md:hidden',
+          open ? 'translate-y-0 opacity-100' : 'pointer-events-none absolute inset-x-0 -translate-y-1 opacity-0',
         )}
       >
         <div className="flex flex-col px-5 pb-6 pt-2">

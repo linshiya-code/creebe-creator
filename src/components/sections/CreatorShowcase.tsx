@@ -3,7 +3,6 @@ import { accentClasses, mockCreators } from '../../data/content'
 import { cn } from '../../lib/cn'
 import { CreatorAvatar } from '../ui/CreatorAvatar'
 import { InstagramIcon } from '../ui/InstagramIcon'
-import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
 
 const tilts = ['md:-rotate-2', 'md:rotate-1 md:translate-y-8', 'md:-rotate-1', 'md:rotate-2', 'md:-rotate-1 md:translate-y-8', 'md:rotate-1']
@@ -13,7 +12,7 @@ export function CreatorShowcase() {
     <section id="discover" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <Reveal>
+          <div>
             <SectionHeading
               eyebrow="Fresh creators"
               title={
@@ -22,27 +21,27 @@ export function CreatorShowcase() {
                 </>
               }
             />
-          </Reveal>
-          <Reveal delay={100}>
+          </div>
+          <div>
             <p className="max-w-xs text-sm text-muted md:text-right">
               Sample profiles for illustration only. These are fictional creators, not platform members.
             </p>
-          </Reveal>
+          </div>
         </div>
 
         <ul className="mt-14 grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 md:pb-8">
           {mockCreators.map((creator, i) => {
             const a = accentClasses[creator.accent]
             return (
-              <li key={creator.handle} className={cn('transition-transform duration-300 hover:rotate-0', tilts[i % tilts.length])}>
-                <Reveal delay={(i % 3) * 100}>
-                  <article className="group overflow-hidden rounded-3xl border border-line bg-surface transition-all duration-300 hover:-translate-y-2 hover:border-white/25">
+              <li key={creator.handle} className={tilts[i % tilts.length]}>
+                <div>
+                  <article className="group overflow-hidden rounded-3xl border border-line bg-surface transition-[transform,border-color] duration-200 hover:-translate-y-1 hover:border-white/25">
                     <div className={cn('relative aspect-[4/4.2] overflow-hidden', a.bg)}>
                       <div className="absolute inset-0 opacity-25 [background-image:radial-gradient(#050505_1.5px,transparent_1.5px)] [background-size:14px_14px]" />
                       <div className="absolute inset-x-4 bottom-0 top-6 transition-transform duration-500 group-hover:scale-105">
                         <CreatorAvatar avatar={creator.avatar} />
                       </div>
-                      <span className="absolute left-3 top-3 rounded-full bg-bg px-3 py-1 text-[10px] font-bold uppercase tracking-[0.15em] text-white sm:text-[11px]">
+                      <span className="absolute left-3 top-3 rounded-full bg-bg px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-white">
                         {creator.category}
                       </span>
                     </div>
@@ -61,7 +60,7 @@ export function CreatorShowcase() {
                       </p>
                     </div>
                   </article>
-                </Reveal>
+                </div>
               </li>
             )
           })}

@@ -29,14 +29,11 @@ export function SuccessScreen({ registration, onBack }: { registration: Registra
 
   return (
     <main className="relative isolate flex min-h-svh flex-col overflow-hidden">
-      <div className="absolute -left-40 top-0 -z-10 size-[30rem] rounded-full bg-cyan/15 blur-[130px]" aria-hidden="true" />
-      <div className="absolute -right-40 bottom-0 -z-10 size-[30rem] rounded-full bg-orange/15 blur-[130px]" aria-hidden="true" />
       {shapes.map((cls, i) => (
         <span
           key={i}
           aria-hidden="true"
-          className={`absolute -z-10 hidden animate-float opacity-90 md:block ${cls}`}
-          style={{ animationDelay: `${i * 0.7}s` }}
+          className={`absolute -z-10 hidden opacity-90 md:block ${cls}`}
         />
       ))}
 
@@ -48,7 +45,7 @@ export function SuccessScreen({ registration, onBack }: { registration: Registra
 
       <div className="flex flex-1 items-center justify-center px-5 py-14">
         <div className="w-full max-w-2xl text-center">
-          <div className="mx-auto grid size-20 place-items-center rounded-full bg-cyan text-bg shadow-[0_0_60px_-10px] shadow-cyan animate-pop">
+          <div className="mx-auto grid size-20 place-items-center rounded-full bg-cyan text-bg animate-pop">
             <Check className="size-10" strokeWidth={3} />
           </div>
 

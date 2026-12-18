@@ -5,13 +5,13 @@ type Variant = 'primary' | 'secondary' | 'ghost'
 type Size = 'sm' | 'md' | 'lg'
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-full font-bold uppercase tracking-wide transition-all duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan/40 disabled:cursor-not-allowed disabled:opacity-40 select-none'
+  'inline-flex items-center justify-center gap-2 rounded-full font-semibold uppercase tracking-wide transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan/40 disabled:cursor-not-allowed disabled:opacity-40 select-none'
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-cyan text-bg hover:-translate-y-0.5 hover:bg-[#3dd6ef] hover:shadow-[0_10px_30px_-8px] hover:shadow-cyan/60 active:translate-y-0 disabled:hover:translate-y-0 disabled:hover:shadow-none disabled:hover:bg-cyan',
+    'bg-cyan text-bg hover:bg-[#3dd6ef] disabled:hover:bg-cyan',
   secondary:
-    'border border-white/25 text-white hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-bg active:translate-y-0 disabled:hover:translate-y-0',
+    'border border-white/25 text-white hover:border-white hover:bg-white hover:text-bg',
   ghost: 'text-muted hover:text-white',
 }
 

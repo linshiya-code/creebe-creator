@@ -1,14 +1,13 @@
 import { ArrowUpRight } from 'lucide-react'
 import { accentClasses, benefits } from '../../data/content'
 import { cn } from '../../lib/cn'
-import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
 
 export function Benefits() {
   return (
     <section id="benefits" className="py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <Reveal>
+        <div>
           <SectionHeading
             eyebrow="Benefits"
             title={
@@ -17,14 +16,14 @@ export function Benefits() {
               </>
             }
           />
-        </Reveal>
+        </div>
 
         <div className="mt-14 grid gap-5 md:grid-cols-3">
           {benefits.map((benefit, i) => (
-            <Reveal key={benefit.title} delay={i * 110} className={cn(i === 1 && 'md:translate-y-10')}>
+            <div key={benefit.title} className={cn(i === 1 && 'md:translate-y-10')}>
               <article
                 className={cn(
-                  'group relative flex h-full min-h-80 flex-col overflow-hidden rounded-[2rem] p-8 text-bg transition-transform duration-300 hover:-translate-y-2 hover:-rotate-1 sm:p-9',
+                  'group relative flex h-full min-h-80 flex-col overflow-hidden rounded-[2rem] p-8 text-bg transition-transform duration-200 hover:-translate-y-1 sm:p-9',
                   accentClasses[benefit.accent].bg,
                 )}
               >
@@ -38,7 +37,7 @@ export function Benefits() {
                 <p className="mt-4 text-base font-medium leading-relaxed text-bg/80">{benefit.description}</p>
                 <span className="pointer-events-none absolute -bottom-16 -right-16 size-44 rounded-full border-[18px] border-bg/10" aria-hidden="true" />
               </article>
-            </Reveal>
+            </div>
           ))}
         </div>
       </div>

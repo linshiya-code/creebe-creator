@@ -1,6 +1,5 @@
 import { accentClasses, highlights } from '../../data/content'
 import { cn } from '../../lib/cn'
-import { Reveal } from '../ui/Reveal'
 
 export function Highlights() {
   return (
@@ -9,8 +8,8 @@ export function Highlights() {
         {highlights.map((item, i) => {
           const a = accentClasses[item.accent]
           return (
-            <Reveal key={item.title} delay={i * 110}>
-              <article className="group relative h-full overflow-hidden rounded-3xl border border-line bg-surface p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-white/20 sm:p-8">
+            <div key={item.title}>
+              <article className="group relative h-full overflow-hidden rounded-3xl border border-line bg-surface p-7 transition-[transform,border-color] duration-200 hover:-translate-y-1 hover:border-white/20 sm:p-8">
                 <span className="pointer-events-none absolute -right-3 -top-6 font-display text-[9rem] leading-none text-outline transition-colors duration-300 select-none group-hover:[-webkit-text-stroke-color:rgb(255_255_255/0.18)]">
                   0{i + 1}
                 </span>
@@ -21,7 +20,7 @@ export function Highlights() {
                 <p className="relative mt-3 text-muted">{item.description}</p>
                 <span className={cn('absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100', a.bg)} />
               </article>
-            </Reveal>
+            </div>
           )
         })}
       </div>

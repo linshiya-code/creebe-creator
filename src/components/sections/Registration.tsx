@@ -18,7 +18,6 @@ import { cn } from '../../lib/cn'
 import { Button } from '../ui/Button'
 import { Field, InputIcon, inputClasses } from '../ui/Field'
 import { InstagramIcon } from '../ui/InstagramIcon'
-import { Reveal } from '../ui/Reveal'
 import { Eyebrow } from '../ui/SectionHeading'
 import { OtpVerification, SendOtpButton, type OtpStatus } from './OtpVerification'
 
@@ -122,13 +121,11 @@ export function Registration({ existing, onRegistered }: Props) {
 
   return (
     <section id="join" className="relative isolate overflow-hidden py-20 sm:py-28">
-      <div className="absolute left-1/2 top-0 -z-10 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-cyan/60 to-transparent" aria-hidden="true" />
-      <div className="absolute -left-32 top-1/4 -z-10 size-[28rem] rounded-full bg-cyan/15 blur-[130px]" aria-hidden="true" />
-      <div className="absolute -right-32 bottom-0 -z-10 size-[28rem] rounded-full bg-orange/15 blur-[130px]" aria-hidden="true" />
+      <div className="absolute inset-x-0 top-0 h-px bg-line" aria-hidden="true" />
 
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         {/* Pitch */}
-        <Reveal className="lg:sticky lg:top-28 lg:self-start">
+        <div className="lg:sticky lg:top-28 lg:self-start">
           <Eyebrow>Early access</Eyebrow>
           <h2 className="mt-4 font-display text-[3.25rem] leading-[0.92] text-white sm:text-7xl xl:text-8xl">
             Your creator
@@ -153,17 +150,17 @@ export function Registration({ existing, onRegistered }: Props) {
               </li>
             ))}
           </ul>
-        </Reveal>
+        </div>
 
         {/* Form */}
-        <Reveal delay={120}>
+        <div>
           <form
             noValidate
             onSubmit={handleSubmit}
             className="relative rounded-[2rem] border border-line bg-surface p-6 shadow-2xl shadow-black/50 sm:p-9"
             aria-labelledby="join-form-title"
           >
-            <span className="absolute -top-4 right-6 rotate-3 rounded-full bg-lime px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-bg">
+            <span className="absolute -top-4 right-6 rotate-3 rounded-full bg-lime px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-bg">
               Free to join
             </span>
             <h3 id="join-form-title" className="font-display text-3xl text-white">
@@ -376,7 +373,7 @@ export function Registration({ existing, onRegistered }: Props) {
               </p>
             </div>
           </form>
-        </Reveal>
+        </div>
       </div>
     </section>
   )

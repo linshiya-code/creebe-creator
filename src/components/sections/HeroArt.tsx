@@ -87,9 +87,7 @@ export function HeroArt() {
         {/* rec badge */}
         <g transform="translate(300 60)">
           <rect width="64" height="26" rx="13" fill="#050505" />
-          <circle cx="15" cy="13" r="5" fill="#FF781A">
-            <animate attributeName="opacity" values="1;0.2;1" dur="1.4s" repeatCount="indefinite" />
-          </circle>
+          <circle cx="15" cy="13" r="5" fill="#FF781A" />
           <text x="26" y="18" fill="#fff" fontSize="12" fontWeight="700" fontFamily="Space Grotesk, sans-serif">REC</text>
         </g>
         {/* sparkles */}
@@ -98,13 +96,13 @@ export function HeroArt() {
       </svg>
 
       {/* floating labels */}
-      <span className="absolute -left-3 top-[30%] -rotate-6 animate-float rounded-full bg-cyan px-4 py-2 text-[11px] font-bold uppercase tracking-[0.15em] text-bg shadow-lg shadow-cyan/30 sm:-left-8 sm:text-xs">
+      <span className="absolute -left-3 top-[30%] -rotate-6 rounded-full bg-cyan px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-bg sm:-left-8 sm:text-xs">
         Creator Community
       </span>
-      <span className="absolute -right-2 top-[12%] rotate-6 animate-float-slow rounded-full bg-orange px-4 py-2 text-[11px] font-bold uppercase tracking-[0.15em] text-bg shadow-lg shadow-orange/30 [animation-delay:1s] sm:-right-6 sm:text-xs">
+      <span className="absolute -right-2 top-[12%] rotate-6 rounded-full bg-orange px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-bg sm:-right-6 sm:text-xs">
         Real Collabs
       </span>
-      <span className="absolute bottom-[6%] right-[4%] -rotate-3 animate-float inline-flex items-center gap-1.5 rounded-full border-2 border-bg bg-lime px-4 py-2 text-[11px] font-bold uppercase tracking-[0.15em] text-bg [animation-delay:2s] sm:text-xs">
+      <span className="absolute bottom-[6%] right-[4%] -rotate-3 inline-flex items-center gap-1.5 rounded-full border-2 border-bg bg-lime px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-bg sm:text-xs">
         <Sparkles className="size-3.5" />
         Create More
       </span>

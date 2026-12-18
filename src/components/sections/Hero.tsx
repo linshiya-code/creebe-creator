@@ -9,14 +9,6 @@ export function Hero() {
       id="top"
       className="relative isolate overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-24 lg:flex lg:min-h-svh lg:items-center lg:pt-24 lg:pb-12"
     >
-      {/* background glows */}
-      <div className="absolute -left-40 top-20 -z-10 size-[30rem] rounded-full bg-purple/15 blur-[120px]" aria-hidden="true" />
-      <div className="absolute -right-20 bottom-0 -z-10 size-[26rem] rounded-full bg-cyan/10 blur-[120px]" aria-hidden="true" />
-      <div
-        className="absolute inset-0 -z-10 opacity-[0.07] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_30%_40%,black,transparent_70%)]"
-        aria-hidden="true"
-      />
-
       <div className="mx-auto grid w-full max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-8">
         <div>
           <Eyebrow className="animate-fade-in">Creators × Brands</Eyebrow>
