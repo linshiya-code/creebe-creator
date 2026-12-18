@@ -4,7 +4,7 @@ import { Diamond } from './Diamond'
 
 export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <p className={cn('inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-cyan sm:text-sm', className)}>
+    <p className={cn('inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-brand sm:text-sm', className)}>
       <Diamond className="size-2" />
       {children}
     </p>

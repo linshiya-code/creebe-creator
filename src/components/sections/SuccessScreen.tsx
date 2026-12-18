@@ -5,10 +5,10 @@ import { Button } from '../ui/Button'
 import { Logo } from '../ui/Logo'
 
 const shapes = [
-  'left-[6%] top-[18%] size-16 rounded-2xl bg-cyan rotate-12',
-  'right-[8%] top-[14%] size-12 rounded-full bg-orange',
-  'left-[10%] bottom-[14%] size-10 rotate-45 bg-lime',
-  'right-[12%] bottom-[18%] size-20 rounded-full border-[10px] border-purple',
+  'left-[6%] top-[18%] size-16 rounded-2xl bg-brand rotate-12',
+  'right-[8%] top-[14%] size-12 rounded-full bg-warm',
+  'left-[10%] bottom-[14%] size-10 rotate-45 bg-rose/80',
+  'right-[12%] bottom-[18%] size-20 rounded-full border-[10px] border-crimson',
 ]
 
 export function SuccessScreen({ registration, onBack }: { registration: Registration; onBack: () => void }) {
@@ -45,7 +45,7 @@ export function SuccessScreen({ registration, onBack }: { registration: Registra
 
       <div className="flex flex-1 items-center justify-center px-5 py-14">
         <div className="w-full max-w-2xl text-center">
-          <div className="mx-auto grid size-20 place-items-center rounded-full bg-cyan text-bg animate-pop">
+          <div className="mx-auto grid size-20 place-items-center rounded-full bg-brand text-white animate-pop">
             <Check className="size-10" strokeWidth={3} />
           </div>
 
@@ -54,13 +54,11 @@ export function SuccessScreen({ registration, onBack }: { registration: Registra
             tabIndex={-1}
             className="mt-8 font-display text-6xl leading-[0.9] text-white outline-none sm:text-8xl"
           >
-            You're on
-            <br />
-            the <span className="text-cyan">list!</span>
+            You're <span className="text-brand">in.</span>
           </h1>
-          <div className="mx-auto mt-5 h-2.5 w-32 -skew-x-12 bg-orange" aria-hidden="true" />
+          <div className="mx-auto mt-5 h-2.5 w-32 -skew-x-12 bg-warm" aria-hidden="true" />
           <p className="mx-auto mt-7 max-w-md text-lg leading-relaxed text-muted">
-            Thanks for joining our creator community. We'll notify you when we launch.
+            Welcome to the creator community. We'll notify you when we launch.
           </p>
 
           <dl className="mx-auto mt-10 max-w-md divide-y divide-line rounded-2xl border border-line bg-surface px-5 text-left text-sm">

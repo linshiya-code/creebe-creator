@@ -120,30 +120,31 @@ export function Registration({ existing, onRegistered }: Props) {
   const describedBy = (name: FieldName) => (errors[name] ? `${name}-error` : undefined)
 
   return (
-    <section id="join" className="relative isolate overflow-hidden py-20 sm:py-28">
-      <div className="absolute inset-x-0 top-0 h-px bg-line" aria-hidden="true" />
+    <section id="join" className="relative isolate overflow-hidden bg-burgundy py-20 sm:py-28">
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(60rem_40rem_at_85%_0%,rgb(229_27_53/0.35),transparent_60%),radial-gradient(40rem_30rem_at_0%_100%,rgb(143_16_37/0.5),transparent_60%)]" aria-hidden="true" />
+      <div className="absolute inset-x-0 top-0 h-px bg-brand/40" aria-hidden="true" />
 
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         {/* Pitch */}
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Eyebrow>Early access</Eyebrow>
           <h2 className="mt-4 font-display text-[3.25rem] leading-[0.92] text-white sm:text-7xl xl:text-8xl">
-            Your creator
+            Your next
             <br />
-            journey <span className="text-cyan">starts</span>
+            opportunity <span className="text-brand">starts</span>
             <br />
             <span className="relative inline-block">
               here.
-              <span className="absolute -bottom-1 left-0 h-2 w-full -skew-x-12 bg-orange sm:h-3" aria-hidden="true" />
+              <span className="absolute -bottom-1 left-0 h-2 w-full -skew-x-12 bg-warm sm:h-3" aria-hidden="true" />
             </span>
           </h2>
           <p className="mt-8 max-w-md text-lg leading-relaxed text-muted">
-            Be among the first creators to join our platform. Register your interest and get notified when we launch.
+            Be among the first creators to join our community. Register your interest and get notified when we launch.
           </p>
           <ul className="mt-8 space-y-3">
             {['Takes about a minute', 'Verify your WhatsApp number', 'Get notified at launch'].map((item, i) => (
               <li key={item} className="flex items-center gap-3 font-semibold text-white">
-                <span className="grid size-7 place-items-center rounded-full border border-white/15 text-xs text-cyan">
+                <span className="grid size-7 place-items-center rounded-full border border-white/15 text-xs text-brand">
                   {i + 1}
                 </span>
                 {item}
@@ -160,14 +161,14 @@ export function Registration({ existing, onRegistered }: Props) {
             className="relative rounded-[2rem] border border-line bg-surface p-6 shadow-2xl shadow-black/50 sm:p-9"
             aria-labelledby="join-form-title"
           >
-            <span className="absolute -top-4 right-6 rotate-3 rounded-full bg-lime px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-bg">
+            <span className="absolute -top-4 right-6 rotate-3 rounded-full bg-rose px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-wine">
               Free to join
             </span>
             <h3 id="join-form-title" className="font-display text-3xl text-white">
               Creator registration
             </h3>
             <p className="mt-1 text-sm text-muted">
-              Fields marked <span className="text-cyan">*</span> are required.
+              Fields marked <span className="text-brand">*</span> are required.
             </p>
 
             <div className="mt-7 grid gap-5 sm:grid-cols-2">
@@ -276,7 +277,7 @@ export function Registration({ existing, onRegistered }: Props) {
                       setOtpStatus('idle')
                       document.getElementById('phone')?.focus()
                     }}
-                    className="mt-2 text-sm font-semibold text-cyan underline-offset-4 hover:underline"
+                    className="mt-2 text-sm font-semibold text-brand underline-offset-4 hover:underline"
                   >
                     Change number
                   </button>
@@ -292,7 +293,7 @@ export function Registration({ existing, onRegistered }: Props) {
                   onError={(m) => setError('otp', m)}
                 />
                 {otpStatus === 'idle' && errors.otp && (
-                  <p id="otp-error" className="text-sm text-orange animate-fade-in" role="alert">
+                  <p id="otp-error" className="text-sm text-warm animate-fade-in" role="alert">
                     {errors.otp}
                   </p>
                 )}

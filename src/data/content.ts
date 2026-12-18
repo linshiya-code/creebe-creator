@@ -1,7 +1,7 @@
 import type { LucideIcon } from 'lucide-react'
-import { BriefcaseBusiness, Gift, Handshake, TrendingUp } from 'lucide-react'
+import { Compass, Handshake, PenLine, TrendingUp, Users, Sparkles } from 'lucide-react'
 
-export type Accent = 'cyan' | 'orange' | 'purple' | 'lime' | 'pink'
+export type Accent = 'brand' | 'warm' | 'crimson' | 'rose' | 'wine'
 
 export interface NavLink {
   label: string
@@ -10,7 +10,9 @@ export interface NavLink {
 
 export const navLinks: NavLink[] = [
   { label: 'Discover', href: '#discover' },
+  { label: 'How It Works', href: '#how-it-works' },
   { label: 'Benefits', href: '#benefits' },
+  { label: 'FAQ', href: '#faq' },
 ]
 
 export interface Feature {
@@ -20,24 +22,24 @@ export interface Feature {
   accent: Accent
 }
 
-export const highlights: Feature[] = [
+export const introPoints: Feature[] = [
   {
-    title: 'Creator Opportunities',
-    description: 'Discover promotional opportunities from businesses.',
-    icon: BriefcaseBusiness,
-    accent: 'cyan',
+    title: 'Discover business opportunities',
+    description: 'Explore promotional collaborations from businesses looking for creators.',
+    icon: Compass,
+    accent: 'brand',
   },
   {
-    title: 'Performance-Based Rewards',
-    description: 'Get rewarded according to eligible campaign performance.',
+    title: 'Create promotional content',
+    description: 'Bring your own voice and style to every campaign you choose.',
+    icon: PenLine,
+    accent: 'warm',
+  },
+  {
+    title: 'Earn performance-based rewards',
+    description: 'Rewards depend on eligible campaign performance and campaign rules.',
     icon: TrendingUp,
-    accent: 'orange',
-  },
-  {
-    title: 'Simple Collaborations',
-    description: 'Connect with businesses and participate in campaigns.',
-    icon: Handshake,
-    accent: 'purple',
+    accent: 'rose',
   },
 ]
 
@@ -51,22 +53,86 @@ export const marqueeItems = [
 
 export const benefits: Feature[] = [
   {
-    title: 'Direct Collaborations',
-    description: 'Connect with businesses and explore opportunities to create promotional content.',
+    title: 'Business Collaborations',
+    description: 'Discover opportunities to work with businesses.',
     icon: Handshake,
-    accent: 'cyan',
+    accent: 'brand',
   },
   {
     title: 'Performance-Based Rewards',
-    description: 'Your eligible campaign performance helps determine your rewards.',
+    description: 'Earn according to eligible campaign performance.',
     icon: TrendingUp,
-    accent: 'orange',
+    accent: 'warm',
   },
   {
-    title: 'Free to Join',
-    description: 'Register your interest and become part of our upcoming creator community.',
-    icon: Gift,
-    accent: 'lime',
+    title: 'Creative Freedom',
+    description: 'Create content in your own style.',
+    icon: Sparkles,
+    accent: 'rose',
+  },
+  {
+    title: 'Simple Participation',
+    description: 'Explore campaigns and participate in suitable opportunities.',
+    icon: Compass,
+    accent: 'crimson',
+  },
+  {
+    title: 'Creator Community',
+    description: 'Become part of a growing network of creators.',
+    icon: Users,
+    accent: 'brand',
+  },
+]
+
+export interface Step {
+  number: string
+  title: string
+  description: string
+}
+
+export const steps: Step[] = [
+  { number: '01', title: 'Join', description: 'Register your interest and introduce yourself as a creator.' },
+  { number: '02', title: 'Connect', description: 'Explore business opportunities and campaign invitations.' },
+  {
+    number: '03',
+    title: 'Create & Earn',
+    description: 'Create eligible promotional content and earn rewards according to campaign rules.',
+  },
+]
+
+export interface FaqItem {
+  question: string
+  answer: string
+}
+
+export const faqs: FaqItem[] = [
+  {
+    question: 'What is this platform?',
+    answer:
+      'It is an upcoming creator marketing platform that aims to connect content creators with businesses for promotional collaborations.',
+  },
+  {
+    question: 'Who can join as a creator?',
+    answer:
+      'Content creators who share their work on social media can register their interest. Specific eligibility may vary by campaign and will be shared at launch.',
+  },
+  {
+    question: 'Is registration free?',
+    answer: 'Registering your interest for early access is free.',
+  },
+  {
+    question: 'How do creators earn rewards?',
+    answer:
+      'Rewards are linked to eligible campaign performance and the rules of each campaign. Rewards and campaign availability are not guaranteed.',
+  },
+  {
+    question: 'Which social media platform is supported initially?',
+    answer: 'We expect to start with Instagram. Support for other platforms may follow later.',
+  },
+  {
+    question: 'When will the platform launch?',
+    answer:
+      "We don't have a public launch date yet. Register your interest and we'll notify you when we launch.",
   },
 ]
 
@@ -92,48 +158,48 @@ export const mockCreators: MockCreator[] = [
     handle: 'aisha.eats.sample',
     category: 'Food & Cafés',
     city: 'Kochi',
-    accent: 'cyan',
-    avatar: { skin: '#a86b47', hair: '#1a1210', style: 'curly', shirt: '#ff781a' },
+    accent: 'brand',
+    avatar: { skin: '#a86b47', hair: '#1a1210', style: 'curly', shirt: '#E51B35' },
   },
   {
     name: 'Rohan M.',
     handle: 'rohan.moves.sample',
     category: 'Fitness',
     city: 'Bengaluru',
-    accent: 'orange',
-    avatar: { skin: '#c68a5e', hair: '#0f0f0f', style: 'short', shirt: '#050505' },
+    accent: 'warm',
+    avatar: { skin: '#c68a5e', hair: '#0f0f0f', style: 'short', shirt: '#080608' },
   },
   {
     name: 'Meera P.',
     handle: 'meera.styles.sample',
     category: 'Fashion',
     city: 'Chennai',
-    accent: 'purple',
-    avatar: { skin: '#8d5a3b', hair: '#2b1a12', style: 'bun', shirt: '#dfff35', glasses: true },
+    accent: 'crimson',
+    avatar: { skin: '#8d5a3b', hair: '#2b1a12', style: 'bun', shirt: '#E9C9CE', glasses: true },
   },
   {
     name: 'Arjun N.',
     handle: 'arjun.wanders.sample',
     category: 'Travel',
     city: 'Mumbai',
-    accent: 'pink',
-    avatar: { skin: '#b97a50', hair: '#151010', style: 'short', shirt: '#19c8e5', glasses: true },
+    accent: 'wine',
+    avatar: { skin: '#b97a50', hair: '#151010', style: 'short', shirt: '#8F1025', glasses: true },
   },
   {
     name: 'Sana Q.',
     handle: 'sana.glow.sample',
     category: 'Beauty',
     city: 'Hyderabad',
-    accent: 'lime',
-    avatar: { skin: '#d49a72', hair: '#3a1d12', style: 'long', shirt: '#a64cf0' },
+    accent: 'rose',
+    avatar: { skin: '#d49a72', hair: '#3a1d12', style: 'long', shirt: '#350811' },
   },
   {
     name: 'Kabir D.',
     handle: 'kabir.unboxed.sample',
     category: 'Tech',
     city: 'Pune',
-    accent: 'orange',
-    avatar: { skin: '#9c6644', hair: '#0f0f0f', style: 'curly', shirt: '#ff5fa2', glasses: true },
+    accent: 'warm',
+    avatar: { skin: '#9c6644', hair: '#0f0f0f', style: 'curly', shirt: '#FF382F', glasses: true },
   },
 ]
 
@@ -151,9 +217,9 @@ export const countryCodes: CountryCode[] = [
 
 /** Tailwind classes per accent, kept in one place so they're statically detectable. */
 export const accentClasses: Record<Accent, { bg: string; text: string; border: string; glow: string }> = {
-  cyan: { bg: 'bg-cyan', text: 'text-cyan', border: 'border-cyan', glow: 'shadow-cyan/20' },
-  orange: { bg: 'bg-orange', text: 'text-orange', border: 'border-orange', glow: 'shadow-orange/20' },
-  purple: { bg: 'bg-purple', text: 'text-purple', border: 'border-purple', glow: 'shadow-purple/20' },
-  lime: { bg: 'bg-lime', text: 'text-lime', border: 'border-lime', glow: 'shadow-lime/20' },
-  pink: { bg: 'bg-pink', text: 'text-pink', border: 'border-pink', glow: 'shadow-pink/20' },
+  brand: { bg: 'bg-brand', text: 'text-brand', border: 'border-brand', glow: 'shadow-brand/20' },
+  warm: { bg: 'bg-warm', text: 'text-warm', border: 'border-warm', glow: 'shadow-warm/20' },
+  crimson: { bg: 'bg-crimson', text: 'text-crimson', border: 'border-crimson', glow: 'shadow-crimson/20' },
+  rose: { bg: 'bg-rose', text: 'text-rose', border: 'border-rose', glow: 'shadow-rose/20' },
+  wine: { bg: 'bg-wine', text: 'text-wine', border: 'border-wine', glow: 'shadow-wine/20' },
 }

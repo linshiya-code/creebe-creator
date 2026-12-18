@@ -4,7 +4,9 @@ import { Benefits } from './components/sections/Benefits'
 import { CreatorShowcase } from './components/sections/CreatorShowcase'
 import { Footer } from './components/sections/Footer'
 import { Hero } from './components/sections/Hero'
-import { Highlights } from './components/sections/Highlights'
+import { Faq } from './components/sections/Faq'
+import { HowItWorks } from './components/sections/HowItWorks'
+import { Intro } from './components/sections/Intro'
 import { Marquee } from './components/sections/Marquee'
 import { Navbar } from './components/sections/Navbar'
 import { Registration } from './components/sections/Registration'
@@ -37,19 +39,21 @@ export default function App() {
     <>
       <a
         href="#join"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-cyan focus:px-4 focus:py-2 focus:font-bold focus:text-bg"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:font-bold focus:text-white"
       >
         Skip to registration
       </a>
       <Navbar />
       <main>
         <Hero />
-        <Highlights />
         <div className="overflow-hidden py-4">
           <Marquee />
         </div>
-        <CreatorShowcase />
+        <Intro />
         <Benefits />
+        <CreatorShowcase />
+        <HowItWorks />
+        <Faq />
         <Registration existing={registrations} onRegistered={handleRegistered} />
       </main>
       <Footer />

@@ -29,7 +29,7 @@ export function Navbar() {
           href="#top"
           onClick={close}
           aria-label="Back to top"
-          className="group rounded-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan/40"
+          className="group rounded-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/40"
         >
           <Logo />
         </a>
@@ -39,7 +39,7 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="relative px-3.5 py-2 text-sm font-semibold uppercase tracking-wider text-muted transition-colors after:absolute after:inset-x-3.5 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-cyan after:transition-transform hover:text-white hover:after:scale-x-100"
+              className="relative px-3.5 py-2 text-sm font-semibold uppercase tracking-wider text-muted transition-colors after:absolute after:inset-x-3.5 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-brand after:transition-transform hover:text-white hover:after:scale-x-100"
             >
               {link.label}
             </a>
@@ -75,7 +75,7 @@ export function Navbar() {
               href={link.href}
               onClick={close}
               tabIndex={open ? 0 : -1}
-              className="border-b border-white/10 py-4 font-display text-3xl text-white transition-colors hover:text-cyan"
+              className="border-b border-white/10 py-4 font-display text-3xl text-white transition-colors hover:text-brand"
             >
               {link.label}
             </a>

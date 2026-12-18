@@ -41,9 +41,9 @@ export function OtpVerification({ status, onStatusChange, fullPhone, error, onEr
 
   if (status === 'verified') {
     return (
-      <div className="flex items-center gap-3 rounded-xl border border-lime/40 bg-lime/10 px-4 py-3 animate-fade-in" role="status">
-        <BadgeCheck className="size-5 shrink-0 text-lime animate-pop" />
-        <p className="text-sm font-semibold text-lime">
+      <div className="flex items-center gap-3 rounded-xl border border-rose/40 bg-rose/10 px-4 py-3 animate-fade-in" role="status">
+        <BadgeCheck className="size-5 shrink-0 text-rose animate-pop" />
+        <p className="text-sm font-semibold text-rose">
           WhatsApp number verified <span className="font-medium text-white/70">({fullPhone})</span>
         </p>
       </div>
@@ -69,20 +69,20 @@ export function OtpVerification({ status, onStatusChange, fullPhone, error, onEr
 
   return (
     <div className="space-y-3 animate-fade-in">
-      <div className="flex gap-3 rounded-xl border border-dashed border-orange/60 bg-orange/10 px-4 py-3 text-sm text-white/85" role="status">
-        <Info className="mt-0.5 size-4 shrink-0 text-orange" />
+      <div className="flex gap-3 rounded-xl border border-dashed border-warm/60 bg-warm/10 px-4 py-3 text-sm text-white/85" role="status">
+        <Info className="mt-0.5 size-4 shrink-0 text-warm" />
         <p>
-          <span className="mr-1.5 rounded bg-orange px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-bg">
+          <span className="mr-1.5 rounded bg-warm px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-white">
             Demo / testing
           </span>
           No WhatsApp message was sent to {fullPhone}. Use the test code{' '}
-          <code className="rounded bg-bg px-1.5 py-0.5 font-mono font-semibold text-orange">{MOCK_OTP}</code> to verify.
+          <code className="rounded bg-bg px-1.5 py-0.5 font-mono font-semibold text-warm">{MOCK_OTP}</code> to verify.
         </p>
       </div>
 
       <div>
         <label htmlFor="otp" className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-white/80">
-          WhatsApp OTP <span className="text-cyan" aria-hidden="true">*</span>
+          WhatsApp OTP <span className="text-brand" aria-hidden="true">*</span>
         </label>
         <div className="flex gap-2.5">
           <div className="relative flex-1">
@@ -120,7 +120,7 @@ export function OtpVerification({ status, onStatusChange, fullPhone, error, onEr
           </Button>
         </div>
         {error && (
-          <p id="otp-error" className="mt-2 text-sm text-orange animate-fade-in" role="alert">
+          <p id="otp-error" className="mt-2 text-sm text-warm animate-fade-in" role="alert">
             {error}
           </p>
         )}

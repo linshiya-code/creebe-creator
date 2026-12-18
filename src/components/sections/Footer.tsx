@@ -5,7 +5,7 @@ import { Logo } from '../ui/Logo'
 export function Footer() {
   const year = new Date().getFullYear()
   return (
-    <footer className="border-t border-line">
+    <footer className="border-t border-line bg-gradient-to-b from-bg to-burgundy/50">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div className="max-w-sm">
@@ -19,8 +19,8 @@ export function Footer() {
             <a href={siteConfig.termsUrl} className="text-muted transition-colors hover:text-white">
               Terms and Conditions
             </a>
-            <a href={`mailto:${siteConfig.contactEmail}`} className="inline-flex items-center gap-2 text-white transition-colors hover:text-cyan">
-              <Mail className="size-4 text-cyan" />
+            <a href={`mailto:${siteConfig.contactEmail}`} className="inline-flex items-center gap-2 text-white transition-colors hover:text-brand">
+              <Mail className="size-4 text-brand" />
               {siteConfig.contactEmail}
             </a>
           </nav>

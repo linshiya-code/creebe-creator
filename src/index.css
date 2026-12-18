@@ -4,16 +4,18 @@
   --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
 
-  --color-bg: #050505;
-  --color-surface: #0e0e0e;
-  --color-surface-2: #151515;
-  --color-line: #232323;
-  --color-muted: #a6a6a6;
-  --color-cyan: #19c8e5;
-  --color-orange: #ff781a;
-  --color-purple: #a64cf0;
-  --color-lime: #dfff35;
-  --color-pink: #ff5fa2;
+  --color-bg: #080608;
+  --color-surface: #151013;
+  --color-surface-2: #260b13;
+  --color-burgundy: #350811;
+  --color-line: #3a1822;
+  --color-muted: #b8aeb0;
+  --color-ink: #f5edef;
+  --color-brand: #e51b35;
+  --color-warm: #ff382f;
+  --color-crimson: #8f1025;
+  --color-rose: #e9c9ce;
+  --color-wine: #5a0f1e;
 
   --animate-marquee: marquee 28s linear infinite;
   --animate-pop: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
@@ -46,7 +48,7 @@
     scroll-margin-top: 4.5rem;
   }
   ::selection {
-    @apply bg-cyan text-bg;
+    @apply bg-brand text-white;
   }
 }
 
@@ -59,7 +61,7 @@
 
 @utility text-outline {
   color: transparent;
-  -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.09);
+  -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.1);
 }
 
 @media (prefers-reduced-motion: reduce) {
