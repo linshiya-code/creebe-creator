@@ -5,20 +5,19 @@ type Variant = 'primary' | 'secondary' | 'ghost'
 type Size = 'sm' | 'md' | 'lg'
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-full font-semibold uppercase tracking-wide transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan/40 disabled:cursor-not-allowed disabled:opacity-40 select-none'
+  'group/btn relative inline-flex items-center justify-center gap-2.5 overflow-hidden font-display text-[0.8rem] tracking-[0.04em] transition-[background-color,border-color,color,transform,box-shadow] duration-300 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame focus-visible:ring-offset-2 focus-visible:ring-offset-ink disabled:cursor-not-allowed disabled:opacity-40 select-none'
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-cyan text-bg hover:bg-[#3dd6ef] disabled:hover:bg-cyan',
-  secondary:
-    'border border-white/25 text-white hover:border-white hover:bg-white hover:text-bg',
-  ghost: 'text-muted hover:text-white',
+    'bg-gradient-to-b from-ruby to-crimson text-white shadow-[0_10px_30px_-12px_rgb(229_27_53/0.7)] hover:from-flame hover:to-ruby disabled:hover:from-ruby disabled:hover:to-crimson',
+  secondary: 'border border-white/30 text-white hover:border-white hover:bg-white hover:text-ink',
+  ghost: 'text-mist hover:text-white',
 }
 
 const sizes: Record<Size, string> = {
-  sm: 'h-10 px-5 text-xs',
-  md: 'h-12 px-6 text-sm',
-  lg: 'h-14 px-8 text-sm sm:text-base',
+  sm: 'h-10 px-5',
+  md: 'h-12 px-6',
+  lg: 'h-14 px-8 sm:text-[0.9rem]',
 }
 
 interface CommonProps {

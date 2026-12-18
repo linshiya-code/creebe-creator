@@ -120,54 +120,55 @@ export function Registration({ existing, onRegistered }: Props) {
   const describedBy = (name: FieldName) => (errors[name] ? `${name}-error` : undefined)
 
   return (
-    <section id="join" className="relative isolate overflow-hidden py-20 sm:py-28">
-      <div className="absolute inset-x-0 top-0 h-px bg-line" aria-hidden="true" />
+    <section
+      id="join"
+      className="relative isolate overflow-hidden bg-[radial-gradient(90%_80%_at_85%_0%,#8f1025_0%,#350811_42%,#1c0509_100%)] py-24 sm:py-32"
+    >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-10 -left-4 -z-10 select-none font-display text-[clamp(8rem,30vw,28rem)] leading-none text-white/[0.04]"
+      >
+        JOIN
+      </span>
 
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+      <div className="mx-auto grid max-w-[90rem] gap-14 px-5 sm:px-10 lg:grid-cols-12 lg:gap-12">
         {/* Pitch */}
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <Eyebrow>Early access</Eyebrow>
-          <h2 className="mt-4 font-display text-[3.25rem] leading-[0.92] text-white sm:text-7xl xl:text-8xl">
-            Your creator
+        <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
+          <Eyebrow className="!text-flame [&>span]:!bg-flame">Early access</Eyebrow>
+          <h2 className="mt-5 font-display text-[clamp(3rem,8vw,7.5rem)] leading-[0.86]">
+            Your story
             <br />
-            journey <span className="text-cyan">starts</span>
-            <br />
-            <span className="relative inline-block">
-              here.
-              <span className="absolute -bottom-1 left-0 h-2 w-full -skew-x-12 bg-orange sm:h-3" aria-hidden="true" />
-            </span>
+            starts <span className="text-flame">here.</span>
           </h2>
-          <p className="mt-8 max-w-md text-lg leading-relaxed text-muted">
+          <p className="mt-8 max-w-md text-lg leading-relaxed text-white/75">
             Be among the first creators to join our platform. Register your interest and get notified when we launch.
           </p>
-          <ul className="mt-8 space-y-3">
+          <ol className="mt-10 max-w-md divide-y divide-white/15 border-y border-white/15">
             {['Takes about a minute', 'Verify your WhatsApp number', 'Get notified at launch'].map((item, i) => (
-              <li key={item} className="flex items-center gap-3 font-semibold text-white">
-                <span className="grid size-7 place-items-center rounded-full border border-white/15 text-xs text-cyan">
-                  {i + 1}
-                </span>
+              <li key={item} className="flex items-center gap-5 py-4 font-display text-lg normal-case tracking-tight">
+                <span className="text-xs tracking-[0.2em] text-flame">0{i + 1}</span>
                 {item}
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
 
         {/* Form */}
-        <div>
+        <div className="lg:col-span-7">
           <form
             noValidate
             onSubmit={handleSubmit}
-            className="relative rounded-[2rem] border border-line bg-surface p-6 shadow-2xl shadow-black/50 sm:p-9"
+            className="relative border border-white/15 bg-ink/70 p-6 shadow-2xl shadow-black/60 backdrop-blur-sm sm:p-10"
             aria-labelledby="join-form-title"
           >
-            <span className="absolute -top-4 right-6 rotate-3 rounded-full bg-lime px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-bg">
+            <span className="absolute -top-px right-6 -translate-y-1/2 bg-ruby px-3.5 py-1.5 font-display text-[0.65rem] tracking-[0.16em] text-white">
               Free to join
             </span>
-            <h3 id="join-form-title" className="font-display text-3xl text-white">
+            <h3 id="join-form-title" className="font-display text-3xl text-white sm:text-4xl">
               Creator registration
             </h3>
-            <p className="mt-1 text-sm text-muted">
-              Fields marked <span className="text-cyan">*</span> are required.
+            <p className="mt-2 text-sm text-mist">
+              Fields marked <span className="text-flame">*</span> are required.
             </p>
 
             <div className="mt-7 grid gap-5 sm:grid-cols-2">
@@ -231,7 +232,7 @@ export function Registration({ existing, onRegistered }: Props) {
                     value={values.countryCode}
                     onChange={(e) => update('countryCode', e.target.value)}
                     disabled={verified}
-                    className={cn(inputClasses(false, false), 'w-[6.75rem] shrink-0 cursor-pointer pr-2 font-medium')}
+                    className={cn(inputClasses(false, false), '!w-[6.75rem] shrink-0 cursor-pointer pr-2 font-medium')}
                   >
                     {countryCodes.map((c) => (
                       <option key={c.code} value={c.code}>
@@ -276,7 +277,7 @@ export function Registration({ existing, onRegistered }: Props) {
                       setOtpStatus('idle')
                       document.getElementById('phone')?.focus()
                     }}
-                    className="mt-2 text-sm font-semibold text-cyan underline-offset-4 hover:underline"
+                    className="mt-2 text-sm font-semibold text-flame underline-offset-4 hover:underline"
                   >
                     Change number
                   </button>
@@ -292,7 +293,7 @@ export function Registration({ existing, onRegistered }: Props) {
                   onError={(m) => setError('otp', m)}
                 />
                 {otpStatus === 'idle' && errors.otp && (
-                  <p id="otp-error" className="text-sm text-orange animate-fade-in" role="alert">
+                  <p id="otp-error" className="text-sm text-flame animate-fade-in" role="alert">
                     {errors.otp}
                   </p>
                 )}
@@ -345,7 +346,7 @@ export function Registration({ existing, onRegistered }: Props) {
             </div>
 
             <div className="mt-8">
-              <Button type="submit" size="lg" className="group w-full" disabled={!verified || submitting}>
+              <Button type="submit" size="lg" className="w-full" disabled={!verified || submitting}>
                 {submitting ? (
                   <>
                     <LoaderCircle className="size-5 animate-spin" />
@@ -354,11 +355,11 @@ export function Registration({ existing, onRegistered }: Props) {
                 ) : (
                   <>
                     Join the Early Access List
-                    <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
+                    <ArrowRight className="size-5 transition-transform group-hover/btn:translate-x-1" />
                   </>
                 )}
               </Button>
-              <p className="mt-4 flex flex-wrap items-center justify-center gap-1.5 text-center text-sm text-muted">
+              <p className="mt-4 flex flex-wrap items-center justify-center gap-1.5 text-center text-sm text-mist">
                 {verified ? (
                   <>
                     <Lock className="size-3.5" />

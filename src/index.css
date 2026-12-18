@@ -1,23 +1,22 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Space Grotesk', 'Manrope', ui-sans-serif, system-ui, sans-serif;
 
-  --color-bg: #050505;
-  --color-surface: #0e0e0e;
-  --color-surface-2: #151515;
-  --color-line: #232323;
-  --color-muted: #a6a6a6;
-  --color-cyan: #19c8e5;
-  --color-orange: #ff781a;
-  --color-purple: #a64cf0;
-  --color-lime: #dfff35;
-  --color-pink: #ff5fa2;
+  --color-ink: #080608;
+  --color-wine: #350811;
+  --color-crimson: #8f1025;
+  --color-ruby: #e51b35;
+  --color-flame: #ff382f;
+  --color-mist: #b8aeb0;
+  --color-wine-deep: #1c0509;
+  --color-line: rgb(255 255 255 / 0.1);
 
-  --animate-marquee: marquee 28s linear infinite;
+  --animate-marquee: marquee 38s linear infinite;
   --animate-pop: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   --animate-fade-in: fade-in 0.4s ease-out both;
+  --animate-rise: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 
   @keyframes marquee {
     from { transform: translateX(0); }
@@ -31,6 +30,10 @@
     0% { opacity: 0; transform: translateY(6px); }
     100% { opacity: 1; transform: translateY(0); }
   }
+  @keyframes rise {
+    0% { opacity: 0; transform: translateY(28px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
 }
 
 @layer base {
@@ -40,26 +43,32 @@
     color-scheme: dark;
   }
   body {
-    @apply bg-bg font-sans text-white antialiased;
+    @apply bg-ink font-sans text-white antialiased;
   }
   section[id] {
-    scroll-margin-top: 4.5rem;
+    scroll-margin-top: 4rem;
   }
   ::selection {
-    @apply bg-cyan text-bg;
+    @apply bg-ruby text-white;
   }
 }
 
+/* Heading face: bold grotesk, tight and uppercase. */
 @utility font-display {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: 0.005em;
+  font-weight: 700;
+  letter-spacing: -0.035em;
   text-transform: uppercase;
 }
 
 @utility text-outline {
   color: transparent;
-  -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.09);
+  -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.22);
+}
+
+@utility text-outline-ruby {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(229 27 53 / 0.7);
 }
 
 @media (prefers-reduced-motion: reduce) {
